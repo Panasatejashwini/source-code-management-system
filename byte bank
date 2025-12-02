@@ -1,0 +1,48 @@
+class BankAccount:
+    def __init__(self, account_holder, initial_balance=0):
+        self.account_holder = account_holder
+        self.balance = initial_balance
+        print(f"Account created for {self.account_holder} with initial balance of ${self.balance:.2f}")
+
+    def deposit(self, amount):
+        if amount > 0:
+            self.balance += amount
+            print(f"Deposited ${amount:.2f}. New balance: ${self.balance:.2f}")
+        else:
+            print("Deposit amount must be positive.")
+
+    def withdraw(self, amount):
+        if amount > 0:
+            if self.balance >= amount:
+                self.balance -= amount
+                print(f"Withdrew ${amount:.2f}. New balance: ${self.balance:.2f}")
+            else:
+                print(f"Insufficient funds. Current balance: ${self.balance:.2f}")
+        else:
+            print("Withdrawal amount must be positive.")
+
+    def get_balance(self):
+        return self.balance
+
+    def display_account_info(self):
+        print(f"\n--- Account Information ---")
+        print(f"Account Holder: {self.account_holder}")
+        print(f"Current Balance: ${self.balance:.2f}")
+        print(f"---------------------------\n")
+
+# Example Usage
+if __name__ == "__main__":
+    # Create accounts
+    account1 = BankAccount("Alice Smith", 1000)
+    account2 = BankAccount("Bob Johnson")
+
+    # Perform operations on account1
+    account1.deposit(500)
+    account1.withdraw(200)
+    account1.withdraw(1500) # Insufficient funds
+    account1.display_account_info()
+
+    # Perform operations on account2
+    account2.deposit(750)
+    account2.withdraw(100)
+    account2.display_account_info()
